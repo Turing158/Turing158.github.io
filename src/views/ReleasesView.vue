@@ -1,7 +1,9 @@
 <template>
   <div class="releases-view">
-    <PageTitle icon="dispenser">{{ $t('releases.title') }}</PageTitle>
-    <AfdianSupportLink />
+    <div class="page-heading">
+      <PageTitle icon="dispenser">{{ $t('releases.title') }}</PageTitle>
+      <AfdianSupportLink compact />
+    </div>
 
     <Transition name="loader-pop" mode="out-in" appear>
       <div v-if="loading" class="loading-container cube-anim">
@@ -232,8 +234,16 @@ onUnmounted(() => {
 
 .page-title {
   font-size: 1.8rem;
-  margin-bottom: 32px;
+  margin-bottom: 0;
   color: var(--text-primary);
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
 }
 
 // 加载状态

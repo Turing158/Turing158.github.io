@@ -1,10 +1,12 @@
 <template>
   <a
     class="afdian-support-link"
+    :class="{ 'afdian-support-link--compact': compact }"
     :href="config.afdian.url"
     target="_blank"
     rel="noopener noreferrer"
     :aria-label="$t('common.afdianAria')"
+    :title="compact ? $t('common.afdianTitle') : undefined"
   >
     <span class="afdian-icon-frame" aria-hidden="true">
       <img
@@ -27,6 +29,12 @@
 import ExternalLinkIcon from '@/components/common/ExternalLinkIcon.vue'
 import { config } from '@/config'
 import { useI18n } from 'vue-i18n'
+
+withDefaults(defineProps<{
+  compact?: boolean
+}>(), {
+  compact: false,
+})
 
 useI18n()
 </script>
@@ -106,5 +114,25 @@ useI18n()
   margin-left: 0;
   color: #d96d1f;
   opacity: 1;
+}
+
+.afdian-support-link--compact {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 0;
+  margin: 0 0 0 auto;
+  padding: 5px;
+
+  .afdian-icon-frame {
+    width: 32px;
+    height: 32px;
+  }
+
+  .afdian-copy,
+  :deep(.external-link-icon) {
+    display: none;
+  }
 }
 </style>

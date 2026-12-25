@@ -1,7 +1,9 @@
 <template>
   <div class="projects-view">
-    <PageTitle icon="crafting-table">{{ $t('projects.title') }}</PageTitle>
-    <AfdianSupportLink />
+    <div class="page-heading">
+      <PageTitle icon="crafting-table">{{ $t('projects.title') }}</PageTitle>
+      <AfdianSupportLink compact />
+    </div>
 
     <div v-for="category in categories" :key="category.key" class="project-category">
       <div class="category-header">
@@ -258,8 +260,16 @@ onUnmounted(() => {
 
 .page-title {
   font-size: 1.8rem;
-  margin-bottom: 32px;
+  margin-bottom: 0;
   color: var(--text-primary);
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
 }
 
 .project-category {
