@@ -286,22 +286,28 @@
   from { transform: translateY(-2px); }
   to { transform: translateY(-6px); }
 }
-.profile-github {
+.profile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+}
+.profile-github, .profile-support {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   min-height: 44px;
-  margin-top: 5px;
+  margin-top: 0;
   font-size: 11px;
   color: var(--journal-accent);
   text-decoration: none;
   svg { flex-shrink: 0; }
 }
-.profile-summary + .profile-github { margin-top: auto; }
+.profile-support { color: var(--journal-accent); }
 
 // Stepped motion keeps the links and terminal in the same pixel-art language.
-.journal-notes-link, .profile-github {
+.journal-notes-link, .profile-github, .profile-support {
   position: relative;
   isolation: isolate;
   transition: transform .12s steps(2, end);
@@ -337,10 +343,10 @@
   &::after { opacity: .65; transform: scaleX(1); }
   svg { transform: translateX(4px); }
 }
-.journal-notes-link:focus-visible, .profile-github:focus-visible { .journal-link-highlight(); }
+.journal-notes-link:focus-visible, .profile-github:focus-visible, .profile-support:focus-visible { .journal-link-highlight(); }
 
 @media (hover: hover) and (pointer: fine) {
-  .journal-notes-link:hover, .profile-github:hover { .journal-link-highlight(); }
+  .journal-notes-link:hover, .profile-github:hover, .profile-support:hover { .journal-link-highlight(); }
   .profile-corner:hover {
     transform: translateY(-2px);
     border-color: var(--journal-accent);

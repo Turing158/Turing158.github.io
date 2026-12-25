@@ -124,10 +124,16 @@
             <span class="collection-prop"><img :src="minecraftExperienceBottle" class="minecraft-item" width="24" height="24" alt="" /></span>
           </div>
         </div>
-        <a class="profile-github" :href="githubProfileUrl" target="_blank" rel="noopener noreferrer">
-          {{ $t('home.journal.githubLink') }}
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 3h2v2h2v2h2v2h-2v2h-2v2H9V9H1V7h8z" /></svg>
-        </a>
+        <div class="profile-links">
+          <a class="profile-github" :href="githubProfileUrl" target="_blank" rel="noopener noreferrer">
+            {{ $t('home.journal.githubLink') }}
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 3h2v2h2v2h2v2h-2v2h-2v2H9V9H1V7h8z" /></svg>
+          </a>
+          <a class="profile-support" :href="config.afdian.url" target="_blank" rel="noopener noreferrer">
+            {{ $t('home.journal.afdianLink') }}
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 4h9v2h2v4h-2v2H3v-2H2zm2 2v4h6V6zm7 1h1v2h-1zM4 13h9v1H4z" /></svg>
+          </a>
+        </div>
       </section>
 
       <!-- 近日动态 Widget（提交 + GitHub + Gitee 合并流，方案 A） -->
