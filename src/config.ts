@@ -107,7 +107,7 @@ const BLOG_AUTHOR = 'Turing158'
 
 // --- 支持链接 ---
 // 可用环境变量 VITE_AFDIAN_URL 覆盖，便于更换爱发电主页而无需改组件。
-const AFDIAN_URL = import.meta.env.VITE_AFDIAN_URL || 'https://afdian.com/a/Turing158'
+const AFDIAN_URL = import.meta.env.VITE_AFDIAN_URL || 'https://ifdian.net/a/turing-ice'
 
 // --- 浏览器标题模板 ---
 // 可用变量: {current_page} — 当前页面名称

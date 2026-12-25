@@ -944,6 +944,9 @@
   "common": {
     "loading": "加载中",
     "error": "加载失败",
+    "afdianTitle": "请我喝杯奶茶",
+    "afdianNote": "在爱发电支持我",
+    "afdianAria": "前往我的爱发电主页",
     "switchLang": "English",
     "collapse": "收起",
     "settings": "设置",

@@ -1,6 +1,7 @@
 <template>
   <div class="releases-view">
     <PageTitle icon="dispenser">{{ $t('releases.title') }}</PageTitle>
+    <AfdianSupportLink />
 
     <Transition name="loader-pop" mode="out-in" appear>
       <div v-if="loading" class="loading-container cube-anim">
@@ -106,6 +107,7 @@ import ExternalLinkIcon from '@/components/common/ExternalLinkIcon.vue'
 import CubeLoader from '@/components/common/CubeLoader.vue'
 import PageTitle from '@/components/common/PageTitle.vue'
 import { usePageSeo } from '@/composables/useSeo'
+import AfdianSupportLink from '@/components/common/AfdianSupportLink.vue'
 
 const router = useRouter()
 

@@ -872,6 +872,9 @@
   "common": {
     "loading": "Loading",
     "error": "Load failed",
+    "afdianTitle": "Buy me a milk tea",
+    "afdianNote": "Support me on Afdian",
+    "afdianAria": "Visit my Afdian page",
     "switchLang": "中文",
     "collapse": "Collapse",
     "settings": "Settings",

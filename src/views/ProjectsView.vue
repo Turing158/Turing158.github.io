@@ -1,6 +1,7 @@
 <template>
   <div class="projects-view">
     <PageTitle icon="crafting-table">{{ $t('projects.title') }}</PageTitle>
+    <AfdianSupportLink />
 
     <div v-for="category in categories" :key="category.key" class="project-category">
       <div class="category-header">
@@ -89,6 +90,7 @@ import BlogTip from '@/plugins/blog-tip'
 import ExternalLinkIcon from '@/components/common/ExternalLinkIcon.vue'
 import GrassTerrainDivider from '@/components/common/GrassTerrainDivider.vue'
 import PageTitle from '@/components/common/PageTitle.vue'
+import AfdianSupportLink from '@/components/common/AfdianSupportLink.vue'
 
 const { t } = useI18n()
 
