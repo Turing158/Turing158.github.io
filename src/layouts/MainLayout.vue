@@ -64,6 +64,22 @@
             <SidebarIcon name="externalLink" :size="14" />
           </span>
         </a>
+        <a
+          :href="config.afdian.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-link hub-link afdian-nav-link"
+          @click="isMobile && (isCollapsed = true)"
+        >
+          <span class="nav-indicator" aria-hidden="true"></span>
+          <span class="nav-icon">
+            <img src="https://ifdian.net/favicon.ico" alt="" width="18" height="18" />
+          </span>
+          <span class="nav-text">爱发电</span>
+          <span class="nav-external">
+            <SidebarIcon name="externalLink" :size="14" />
+          </span>
+        </a>
       </nav>
 
       <!-- 选项区底部条带：草皮地面，替换原虚线分隔 -->
@@ -203,6 +219,7 @@ import SkyBackground from '@/components/common/SkyBackground.vue'
 import SidebarIcon from '@/components/sidebar/SidebarIcon.vue'
 import SearchDialog from '@/components/search/SearchDialog.vue'
 import SettingsDialog from '@/components/settings/SettingsDialog.vue'
+import { config } from '@/config'
 import { useTypewriter } from '@/composables/useTypewriter'
 import type { TocHeading } from '@/components/article/ArticleTOCDrawer.vue'
 export type { TocHeading }
@@ -741,6 +758,16 @@ const toggleLang = () => {
   cursor: pointer;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+.afdian-nav-link .nav-icon img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  background: #fff;
+  --pxs: 1px;
+  clip-path: var(--pxc);
 }
 
 .nav-external {
