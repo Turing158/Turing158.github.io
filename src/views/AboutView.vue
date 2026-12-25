@@ -109,9 +109,13 @@
             :key="link.label"
             :href="link.href"
             :target="link.external ? '_blank' : undefined"
+            :rel="link.external ? 'noopener noreferrer' : undefined"
             class="contact-card px-fade"
           >
-            <span class="contact-icon">{{ link.icon }}</span>
+            <span class="contact-icon" :class="{ 'contact-icon--image': link.iconUrl }">
+              <img v-if="link.iconUrl" :src="link.iconUrl" :alt="link.label" />
+              <template v-else>{{ link.icon }}</template>
+            </span>
             <span class="contact-label">{{ link.label }}</span>
             <span class="contact-value">{{ link.value }}</span>
             <span class="contact-arrow">→</span>
@@ -133,6 +137,7 @@ import GrassTerrainDivider from '@/components/common/GrassTerrainDivider.vue'
 import CaveTopBorder from '@/components/common/CaveTopBorder.vue'
 import CaveBottomBorder from '@/components/common/CaveBottomBorder.vue'
 import PageTitle from '@/components/common/PageTitle.vue'
+import { config } from '@/config'
 
 const { t } = useI18n()
 
@@ -183,7 +188,8 @@ const timelineItems = computed<TimelineItem[]>(() => [
 ])
 
 interface ContactLink {
-  icon: string
+  icon?: string
+  iconUrl?: string
   label: string
   value: string
   href: string
@@ -204,6 +210,13 @@ const contactLinks = computed<ContactLink[]>(() => [
     value: 'turing158@foxmail.com',
     href: 'mailto:turing158@foxmail.com',
     external: false,
+  },
+  {
+    iconUrl: 'https://ifdian.net/favicon.ico',
+    label: t('about.afdian'),
+    value: 'turing-ice',
+    href: config.afdian.url,
+    external: true,
   },
 ])
 </script>
@@ -653,9 +666,28 @@ const contactLinks = computed<ContactLink[]>(() => [
 }
 
 .contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 1.2rem;
   flex-shrink: 0;
   transition: transform 0.25s ease;
+}
+
+.contact-icon--image {
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  --pxs: 2px;
+  clip-path: var(--pxc);
+  box-shadow: 0 0 0 1px color-mix(in srgb, #f28c28 40%, transparent);
+
+  img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
 }
 
 .contact-label {
