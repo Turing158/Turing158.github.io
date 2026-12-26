@@ -297,6 +297,7 @@ import { useI18n } from 'vue-i18n'
 import { useHead } from '@vueuse/head'
 import { setLocale } from '@/i18n'
 import { config } from '@/config'
+import { buildTitle } from '@/utils/pageTitle'
 import { useLatestRelease } from '@/composables/useLatestRelease'
 import { useGitalk } from '@/composables/useGitalk'
 import ExternalLinkIcon from '@/components/common/ExternalLinkIcon.vue'
@@ -325,11 +326,13 @@ function dismissDialog() {
   showDisclaimer.value = false
 }
 
+const pageTitle = computed(() => buildTitle(t('pageTitle.sfmcJar')))
 useHead({
-  title: 'SFMC - Java Edition',
+  title: pageTitle,
   meta: [
     { name: 'description', content: computed(() => t('sfmcJar.description')) },
-    { property: 'og:title', content: 'SFMC - Java Edition' },
+    { property: 'og:title', content: pageTitle },
+    { name: 'twitter:title', content: pageTitle },
     { property: 'og:description', content: computed(() => t('sfmcJar.description')) },
     { property: 'og:type', content: 'website' },
     { name: 'theme-color', content: '#2E8B57' },

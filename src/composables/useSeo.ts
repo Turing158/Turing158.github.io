@@ -2,6 +2,7 @@ import { computed, unref, type MaybeRef } from 'vue'
 import { useHead } from '@vueuse/head'
 import { useI18n } from 'vue-i18n'
 import { config } from '@/config'
+import { buildTitle } from '@/utils/pageTitle'
 import { absoluteUrl } from '@/utils/siteUrl'
 import { buildJsonLd } from '@/utils/structuredData'
 
@@ -27,13 +28,7 @@ const DEFAULT_KEYWORDS = ['博客', '技术', 'Vue', '前端', '开发']
 export function useSeo(options: SeoOptions = {}) {
   const { locale } = useI18n()
 
-  const title = computed(() => {
-    const rawTitle = unref(options.title) || ''
-    const { titleTemplate, title: blogTitle } = config.blog
-    return titleTemplate
-      .replace('{current_page}', rawTitle)
-      .replace('{blog_title}', blogTitle)
-  })
+  const title = computed(() => buildTitle(unref(options.title)))
 
   const description = computed(() => unref(options.description) || DEFAULT_DESCRIPTION)
 

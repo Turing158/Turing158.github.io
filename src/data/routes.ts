@@ -10,7 +10,7 @@
  * 避免清单各写一遍导致漂移 —— 历史上 sitemap 就漏掉了 /achievements
  * 与 3 个独立落地页。
  *
- * `titleKey` / `descriptionKey` 指向 i18n 的 `pageTitle.*` / `seo.*`，
+ * `titleKey` / `descriptionKey` 指向 i18n 的页面标题和描述，
  * 构建时直接读 `src/i18n/locales/zh-CN.json`（与运行时默认语言一致）。
  */
 
@@ -21,7 +21,7 @@ export interface StaticRouteMeta {
   name: string
   /** i18n 页面标题 key（pageTitle.*） */
   titleKey: string
-  /** i18n 描述 key（seo.*），缺省则用站点默认描述 */
+  /** i18n 描述 key，缺省则用站点默认描述 */
   descriptionKey?: string
   /** 独立布局（不渲染 MainLayout） */
   standalone?: boolean
@@ -123,6 +123,7 @@ export const STANDALONE_ROUTES: readonly StaticRouteMeta[] = [
     path: '/sfmc',
     name: 'sfmc',
     titleKey: 'pageTitle.sfmc',
+    descriptionKey: 'sfmc.subTagline',
     standalone: true,
     sitemap: { priority: '0.8', changefreq: 'weekly' },
     indexable: true,
@@ -131,6 +132,7 @@ export const STANDALONE_ROUTES: readonly StaticRouteMeta[] = [
     path: '/starfall-forum',
     name: 'starfall-forum',
     titleKey: 'pageTitle.starfallForum',
+    descriptionKey: 'forum.subTagline',
     standalone: true,
     sitemap: { priority: '0.7', changefreq: 'weekly' },
     indexable: true,
@@ -139,6 +141,7 @@ export const STANDALONE_ROUTES: readonly StaticRouteMeta[] = [
     path: '/sfmc-jar',
     name: 'sfmc-jar',
     titleKey: 'pageTitle.sfmcJar',
+    descriptionKey: 'sfmcJar.description',
     standalone: true,
     sitemap: { priority: '0.7', changefreq: 'weekly' },
     indexable: true,

@@ -6,6 +6,8 @@
  * 保留 .env 是为了在部署平台（如 GitHub Pages / Vercel）上可以注入环境变量。
  */
 
+import { SITE_TITLE } from './utils/pageTitle'
+
 // --- 统一后端基址 ---
 // 原本分散在 5 个域名下的独立 Cloudflare Worker 已合并为 1 个
 // （合并方案与源码：D:\EducationalData\cf\merged），全部路由统一挂在单域名下，
@@ -102,16 +104,11 @@ const SITE_URL = (
 ).replace(/\/+$/, '')
 
 // --- 博客元信息 ---
-const BLOG_TITLE = 'Turing_ICE'
 const BLOG_AUTHOR = 'Turing158'
 
 // --- 支持链接 ---
 // 可用环境变量 VITE_AFDIAN_URL 覆盖，便于更换爱发电主页而无需改组件。
 const AFDIAN_URL = import.meta.env.VITE_AFDIAN_URL || 'https://ifdian.net/a/turing-ice'
-
-// --- 浏览器标题模板 ---
-// 可用变量: {current_page} — 当前页面名称
-const TITLE_TEMPLATE = '{current_page} | Blog - {blog_title}'
 
 // --- 开发中项目仓库列表（用于获取最近提交） ---
 const DEVELOPING_REPOS = [
@@ -180,9 +177,8 @@ export const config = {
     proxy: GITALK_PROXY,
   },
   blog: {
-    title: BLOG_TITLE,
+    title: SITE_TITLE,
     author: BLOG_AUTHOR,
-    titleTemplate: TITLE_TEMPLATE,
   },
   afdian: {
     url: AFDIAN_URL,

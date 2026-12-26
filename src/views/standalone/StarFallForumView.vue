@@ -313,6 +313,7 @@ import { useI18n } from 'vue-i18n'
 import { useHead } from '@vueuse/head'
 import { setLocale } from '@/i18n'
 import { config } from '@/config'
+import { buildTitle } from '@/utils/pageTitle'
 import { useGitalk } from '@/composables/useGitalk'
 import axios from 'axios'
 import ExternalLinkIcon from '@/components/common/ExternalLinkIcon.vue'
@@ -330,11 +331,13 @@ const backendUrl = computed(() => `https://github.com/${config.github.owner}/${B
 const { init: initGitalk } = useGitalk('forum-gitalk-container', GITALK_SLUG, t('forum.fullName'))
 
 // 独立页面自行管理 SEO
+const pageTitle = computed(() => buildTitle(t('pageTitle.starfallForum')))
 useHead({
-  title: 'StarFall Minecraft Forum',
+  title: pageTitle,
   meta: [
     { name: 'description', content: computed(() => t('forum.subTagline')) },
-    { property: 'og:title', content: 'StarFall Minecraft Forum' },
+    { property: 'og:title', content: pageTitle },
+    { name: 'twitter:title', content: pageTitle },
     { property: 'og:description', content: computed(() => t('forum.subTagline')) },
     { property: 'og:type', content: 'website' },
     { name: 'theme-color', content: '#3d2914' },

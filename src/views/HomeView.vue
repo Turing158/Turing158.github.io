@@ -279,7 +279,7 @@ import minecraftNetherStar from '@/assets/minecraft-items/nether_star.png'
 import minecraftRepeater from '@/assets/minecraft-items/repeater.png'
 import minecraftDiamond from '@/assets/minecraft-items/diamond.png'
 import { useArticles } from '@/composables/useArticles'
-import { usePageSeo } from '@/composables/useSeo'
+import { useSeo } from '@/composables/useSeo'
 import { useAppStore } from '@/stores/app'
 import { formatRelativeTime, formatFullTime } from '@/composables/useTime'
 import { useHolidays } from '@/composables/useHolidays'
@@ -297,11 +297,10 @@ const store = useAppStore()
 const { t, locale } = useI18n()
 
 // SEO
-usePageSeo(
-  computed(() => config.blog.title),
-  computed(() => t('seo.home')),
-  '/',
-)
+useSeo({
+  description: computed(() => t('seo.home')),
+  url: '/',
+})
 
 // Gramophone (Gitalk Comments)
 const { init: initGitalk } = useGitalk('gitalk-container-home', 'home-comments', '留声机评论')

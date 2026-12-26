@@ -411,6 +411,7 @@ import { useI18n } from 'vue-i18n'
 import { useHead } from '@vueuse/head'
 import { setLocale } from '@/i18n'
 import { config } from '@/config'
+import { buildTitle } from '@/utils/pageTitle'
 import { useLatestRelease } from '@/composables/useLatestRelease'
 import { useGitalk } from '@/composables/useGitalk'
 import ExternalLinkIcon from '@/components/common/ExternalLinkIcon.vue'
@@ -447,11 +448,13 @@ function dismissNotice() {
   showNoticeDialog.value = false
 }
 
+const pageTitle = computed(() => buildTitle(t('pageTitle.sfmc')))
 useHead({
-  title: computed(() => t('pageTitle.sfmc')),
+  title: pageTitle,
   meta: [
     { name: 'description', content: computed(() => t('sfmc.subTagline')) },
-    { property: 'og:title', content: 'StarFall Minecraft Launcher' },
+    { property: 'og:title', content: pageTitle },
+    { name: 'twitter:title', content: pageTitle },
     { property: 'og:description', content: computed(() => t('sfmc.subTagline')) },
     { property: 'og:type', content: 'website' },
     { name: 'theme-color', content: '#0f1419' },

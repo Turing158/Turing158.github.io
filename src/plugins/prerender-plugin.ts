@@ -31,6 +31,7 @@ import { getBuildArticles, type BuildArticle } from './articles-store'
 import { PRERENDER_STATIC_ROUTES } from '../data/routes'
 import { toolKeys } from '../data/tools'
 import { RELEASE_REPOS } from '../data/releases'
+import { buildTitle, SITE_TITLE } from '../utils/pageTitle'
 import { DEFAULT_SITE_URL, absoluteUrl } from '../utils/siteUrl'
 import { buildJsonLd, resolveImage } from '../utils/structuredData'
 import { verifyBuildOutput } from './build-verify'
@@ -38,9 +39,7 @@ import { verifyBuildOutput } from './build-verify'
 /** 站点默认描述，与 src/composables/useSeo.ts 的 DEFAULT_DESCRIPTION 保持一致 */
 const DEFAULT_DESCRIPTION = 'Turing_ICE 的个人博客，分享技术文章、开发工具和学习笔记'
 const DEFAULT_IMAGE = '/icons/icon-512.png'
-const BLOG_TITLE = 'Turing_ICE'
 const BLOG_AUTHOR = 'Turing158'
-const TITLE_TEMPLATE = '{current_page} | Blog - {blog_title}'
 
 /** 预渲染页的正文容器：挂载时会被 Vue 清空，不产生重复内容 */
 const PRERENDER_STYLE = `
@@ -57,38 +56,6 @@ const PRERENDER_STYLE = `
  */
 const DEFAULT_COMMITS_REPO = 'StarFall-Minecraft-Launcher'
 
-/**
- * 独立落地页的 head 取值。
- *
- * 这三页自行调用 useHead（不走标题模板），标题与 og:title 是写死的英文名、
- * 描述取自各自的 i18n key —— 预渲染必须逐字对齐，否则 SPA 接管后
- * title / og:title / description 会出现两个标签。
- */
-const STANDALONE_HEAD: Record<
-  string,
-  {
-    title: (m: Record<string, any>) => string
-    description: (m: Record<string, any>) => string
-    ogTitle: (m: Record<string, any>) => string
-  }
-> = {
-  sfmc: {
-    title: (m) => pick(m, 'pageTitle.sfmc') || 'StarFall Minecraft Launcher',
-    description: (m) => pick(m, 'sfmc.subTagline') || DEFAULT_DESCRIPTION,
-    ogTitle: () => 'StarFall Minecraft Launcher',
-  },
-  'starfall-forum': {
-    title: () => 'StarFall Minecraft Forum',
-    description: (m) => pick(m, 'forum.subTagline') || DEFAULT_DESCRIPTION,
-    ogTitle: () => 'StarFall Minecraft Forum',
-  },
-  'sfmc-jar': {
-    title: () => 'SFMC - Java Edition',
-    description: (m) => pick(m, 'sfmcJar.description') || DEFAULT_DESCRIPTION,
-    ogTitle: () => 'SFMC - Java Edition',
-  },
-}
-
 interface PageMeta {
   /** 站内路径，如 /articles、（文章）/article/xxx */
   path: string
@@ -100,14 +67,6 @@ interface PageMeta {
   bodyHtml: string
   /** JSON-LD 类型 */
   type: 'website' | 'article'
-  /**
-   * og:title 的覆盖值。
-   * 独立落地页运行时用的是写死的英文名（如 'SFMC - Java Edition'），
-   * 与 <title> 不同，这里必须跟着走，否则 SPA 接管后同一属性会出现两个标签。
-   */
-  ogTitle?: string
-  /** og:type 的覆盖值（独立页运行时写的是 website） */
-  ogType?: string
   /** 文章封面（原始值，可相对路径；由 buildJsonLd / resolveImage 统一处理） */
   cover?: string
   /** 文章专用 */
@@ -147,10 +106,6 @@ function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;')
 }
 
-function buildTitle(pageTitle: string): string {
-  return TITLE_TEMPLATE.replace('{current_page}', pageTitle).replace('{blog_title}', BLOG_TITLE)
-}
-
 /**
  * 构造 JSON-LD。
  *
@@ -170,7 +125,7 @@ function renderJsonLd(meta: PageMeta, siteUrl: string): string {
     url: absoluteUrl(meta.path, siteUrl),
     siteUrl,
     defaultImage: DEFAULT_IMAGE,
-    blogTitle: BLOG_TITLE,
+    blogTitle: SITE_TITLE,
     author: BLOG_AUTHOR,
     cover: meta.cover,
     publishedTime: meta.publishedTime,
@@ -192,12 +147,12 @@ function renderPage(template: string, meta: PageMeta, siteUrl: string): string {
     <meta name="googlebot" content="${robots}" />
     <link rel="canonical" href="${escapeHtml(url)}" />
 
-    <meta property="og:type" content="${meta.ogType || meta.type}" />
-    <meta property="og:title" content="${escapeHtml(meta.ogTitle || meta.title)}" />
+    <meta property="og:type" content="${meta.type}" />
+    <meta property="og:title" content="${escapeHtml(meta.title)}" />
     <meta property="og:description" content="${escapeHtml(meta.description)}" />
     <meta property="og:url" content="${escapeHtml(url)}" />
     <meta property="og:image" content="${escapeHtml(image)}" />
-    <meta property="og:site_name" content="${BLOG_TITLE}" />
+    <meta property="og:site_name" content="${SITE_TITLE}" />
     <meta property="og:locale" content="zh_CN" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -298,7 +253,7 @@ export function prerenderPlugin(): Plugin {
 
       // ── 1. 静态路由 ──
       for (const route of PRERENDER_STATIC_ROUTES) {
-        const pageTitle = pick(messages, route.titleKey) || BLOG_TITLE
+        const pageTitle = pick(messages, route.titleKey) || SITE_TITLE
         const description = pick(messages, route.descriptionKey) || DEFAULT_DESCRIPTION
         // 含 `:param` 的模板本身不是可访问地址，只产出它的具体路径
         // （如 /commits/:repo? → /commits）
@@ -311,41 +266,22 @@ export function prerenderPlugin(): Plugin {
           continue
         }
 
-        // 独立落地页自行调用 useHead，标题不走模板、描述与 og:title 也各不相同，
-        // 这里逐页对齐运行时的实际取值（见 src/views/standalone/*.vue 的 useHead）
-        const standaloneHead = STANDALONE_HEAD[route.name]
-
         for (const [index, concretePath] of concretePaths.entries()) {
           // /commits 无参时运行时的 repoName 默认值（见 CommitsView 的 props.repo 回退）
           const isCommits = route.name === 'commits'
-          // 首页运行时传的是 config.blog.title（'Turing_ICE'）而非 i18n 的 pageTitle.home，
-          // 因此 <title> 是「Turing_ICE | Blog - Turing_ICE」—— 必须跟着走
-          const isHome = route.name === 'home'
           const heading = isCommits ? DEFAULT_COMMITS_REPO : pageTitle
 
-          const meta: PageMeta = standaloneHead
-            ? {
-                path: concretePath,
-                title: standaloneHead.title(messages),
-                description: standaloneHead.description(messages),
-                ogTitle: standaloneHead.ogTitle(messages),
-                ogType: 'website',
-                heading: pageTitle,
-                bodyHtml: `<p>${escapeHtml(standaloneHead.description(messages))}</p>`,
-                type: 'website',
-                noIndex: !route.indexable,
-              }
-            : {
-                path: concretePath,
-                title: buildTitle(isHome ? BLOG_TITLE : heading),
-                description: isCommits
-                  ? (pick(messages, 'pageCommits.seoDescription') || description).replace('{repo}', DEFAULT_COMMITS_REPO)
-                  : description,
-                heading,
-                bodyHtml: `<p>${escapeHtml(description)}</p>`,
-                type: 'website',
-                noIndex: !route.indexable,
-              }
+          const meta: PageMeta = {
+            path: concretePath,
+            title: route.name === 'home' ? SITE_TITLE : buildTitle(heading),
+            description: isCommits
+              ? (pick(messages, 'pageCommits.seoDescription') || description).replace('{repo}', DEFAULT_COMMITS_REPO)
+              : description,
+            heading,
+            bodyHtml: `<p>${escapeHtml(description)}</p>`,
+            type: 'website',
+            noIndex: !route.indexable,
+          }
 
           writePage(meta, concretePath === '/' ? '' : concretePath)
 
